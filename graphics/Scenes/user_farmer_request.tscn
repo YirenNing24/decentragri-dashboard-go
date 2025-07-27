@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3 uid="uid://ccc3lttsjf6kj"]
+
+[ext_resource type="FontFile" uid="uid://dtg8qxe14m8ef" path="res://Assets/Fonts/argentum-sans.medium.ttf" id="1_mgyal"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mgyal"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_winaw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nw5ml"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ye4o3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgyal"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="UserFarmerRequest" type="FarmerRequestUser"]
+physics_interpolation_mode = 0
+custom_minimum_size = Vector2(680, 50)
+anchors_preset = -1
+anchor_right = 0.354167
+anchor_bottom = 0.0462963
+offset_right = -680.0
+offset_bottom = -50.0
+mouse_filter = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+anchor_left = 0.025
+anchor_right = 0.976471
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RequestType" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_mgyal")
+theme_override_font_sizes/font_size = 16
+text = "Sell Request"
+vertical_alignment = 1
+
+[node name="CreatedAt" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_mgyal")
+theme_override_font_sizes/font_size = 16
+text = "July 23, 2025"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RequestStatus" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_mgyal")
+theme_override_font_sizes/font_size = 16
+text = "Pending"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpdatedAt" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_mgyal")
+theme_override_font_sizes/font_size = 16
+text = "UpdatedAt"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mgyal")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_winaw")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nw5ml")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ye4o3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgyal")

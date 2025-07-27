@@ -1,0 +1,617 @@
+[gd_scene load_steps=14 format=3 uid="uid://bko41ro4y00if"]
+
+[ext_resource type="Shader" uid="uid://cm05kro55v841" path="res://Scenes/profile_pic.gdshader" id="1_kr0oy"]
+[ext_resource type="Texture2D" uid="uid://cox3yrlaghwgi" path="res://Assets/Icons/community_icon_white.png" id="1_uesvc"]
+[ext_resource type="FontFile" uid="uid://d1hefddkwf7sl" path="res://Assets/Fonts/argentum-sans.vf-regular.ttf" id="2_kr0oy"]
+[ext_resource type="FontFile" uid="uid://dtg8qxe14m8ef" path="res://Assets/Fonts/argentum-sans.medium.ttf" id="3_3mudp"]
+[ext_resource type="Script" uid="uid://bcnyg4qos0dr7" path="res://addons/SmoothScroll/SmoothScrollContainer.gd" id="5_g5up4"]
+[ext_resource type="Script" uid="uid://mr2fibppbyip" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="6_nghgx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5up4"]
+bg_color = Color(0.0941176, 0.0941176, 0.105882, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.105882)
+shadow_size = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3mudp"]
+shader = ExtResource("1_kr0oy")
+shader_parameter/radius_scale = 1.0
+shader_parameter/rounded_corner_top_left = true
+shader_parameter/rounded_corner_top_right = true
+shader_parameter/rounded_corner_bottom_left = true
+shader_parameter/rounded_corner_bottom_right = true
+shader_parameter/width = 1.0
+shader_parameter/height = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kr0oy"]
+bg_color = Color(0.658824, 1, 0.0156863, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.658824, 1, 0.0156863, 1)
+border_blend = true
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 20
+shadow_color = Color(0.658824, 1, 0.0156863, 0.588235)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3mudp"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.152941, 0.152941, 0.164706, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+shadow_color = Color(0, 0, 0, 0.160784)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nghgx"]
+bg_color = Color(0.0352941, 0.0352941, 0.0431373, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Resource" id="Resource_afj0u"]
+script = ExtResource("6_nghgx")
+friction = 4.0
+minimum_velocity = 0.4
+rebound_strength = 7.0
+
+[sub_resource type="Resource" id="Resource_1081q"]
+script = ExtResource("6_nghgx")
+friction = 4.0
+minimum_velocity = 0.4
+rebound_strength = 7.0
+
+[node name="FarmerProfile" type="ProfileFarmer"]
+physics_interpolation_mode = 0
+custom_minimum_size = Vector2(1477, 956)
+anchors_preset = -1
+anchor_right = 0.769271
+anchor_bottom = 0.885185
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_g5up4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="ProfilePic" type="TextureRect" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer/HBoxContainer"]
+modulate = Color(0.454902, 0.698039, 0, 1)
+material = SubResource("ShaderMaterial_3mudp")
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("1_uesvc")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Username" type="Label" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 25
+text = "nashar4"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 450)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_g5up4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 25
+text = "Account Settings"
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.312396, 0.312404, 0.332194, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 17
+text = "Here you can change farmer account information"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 13
+text = "Username"
+vertical_alignment = 1
+
+[node name="Username" type="LineEdit" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_kr0oy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3mudp")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 13
+text = "Password"
+vertical_alignment = 1
+
+[node name="Password" type="LineEdit" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer3"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_kr0oy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3mudp")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 13
+text = "Location"
+vertical_alignment = 1
+
+[node name="Location" type="LineEdit" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_kr0oy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3mudp")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 13
+text = "Wallet Address"
+vertical_alignment = 1
+
+[node name="WalletAddress" type="LineEdit" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer3"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_kr0oy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3mudp")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer4/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 13
+text = "Created At"
+vertical_alignment = 1
+
+[node name="CreatedAt" type="LineEdit" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer4/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_kr0oy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3mudp")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel2/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_g5up4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="ProfilePic" type="TextureRect" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer/VBoxContainer/HBoxContainer"]
+modulate = Color(0.454902, 0.698039, 0, 1)
+material = SubResource("ShaderMaterial_3mudp")
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("1_uesvc")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Username" type="Label" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 25
+text = "nashar4"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_g5up4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 25
+text = "Requests"
+
+[node name="RequestCount" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 25
+text = "0"
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.312396, 0.312404, 0.332194, 1)
+theme_override_fonts/font = ExtResource("2_kr0oy")
+theme_override_font_sizes/font_size = 17
+text = "Here you can change farmer account information"
+vertical_alignment = 1
+
+[node name="UserFarmerDashboard" type="Control" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+physics_interpolation_mode = 0
+custom_minimum_size = Vector2(680, 50)
+layout_mode = 2
+mouse_filter = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Panel" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/UserFarmerDashboard"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nghgx")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/UserFarmerDashboard"]
+layout_mode = 0
+anchor_left = 0.025
+anchor_right = 0.976471
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/UserFarmerDashboard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 16
+text = "Request Type"
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/UserFarmerDashboard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 16
+text = "Requested At"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/UserFarmerDashboard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 16
+text = "Status"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/UserFarmerDashboard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_3mudp")
+theme_override_font_sizes/font_size = 16
+text = "Updated At"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SmoothScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_g5up4")
+wheel_scroll_damper = SubResource("Resource_afj0u")
+dragging_scroll_damper = SubResource("Resource_1081q")
+metadata/_custom_type_script = "uid://bcnyg4qos0dr7"
+
+[node name="RequestsContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/SmoothScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/Panel2/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2

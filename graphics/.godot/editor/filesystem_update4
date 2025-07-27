@@ -1,0 +1,8 @@
+res://Scenes/auth_screen.tscn
+res://Assets/StyleRes/auth_screen.tres
+res://Assets/StyleRes/sign_in.tres
+res://Scenes/profile_pic.gdshader
+res://Scenes/farmer_dashboard.tscn
+res://Scenes/sales_dashboard.tscn
+res://Scenes/main_screen.tscn
+res://Scenes/approved_farm_plot.tscn

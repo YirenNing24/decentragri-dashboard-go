@@ -1,0 +1,188 @@
+[gd_scene load_steps=12 format=3 uid="uid://cibwauoe8dq47"]
+
+[ext_resource type="Texture2D" uid="uid://csiwy1ttdglyp" path="res://Assets/Logo/decentra_logo2.png" id="1_pl2s0"]
+[ext_resource type="FontFile" uid="uid://dtg8qxe14m8ef" path="res://Assets/Fonts/argentum-sans.medium.ttf" id="2_3m8ro"]
+[ext_resource type="FontFile" uid="uid://d1hefddkwf7sl" path="res://Assets/Fonts/argentum-sans.vf-regular.ttf" id="3_trybq"]
+[ext_resource type="StyleBox" uid="uid://dr025og5g28m0" path="res://Assets/StyleRes/auth_screen.tres" id="4_trybq"]
+[ext_resource type="Texture2D" uid="uid://blvx2o163bksi" path="res://Assets/Icons/id_icon_white.png" id="5_6xgm7"]
+[ext_resource type="Texture2D" uid="uid://c4tt1b0jhhpje" path="res://Assets/Icons/owner.png" id="6_bkpry"]
+[ext_resource type="FontFile" uid="uid://b5ofmvuwbvdxo" path="res://Assets/Fonts/argentum-sans.black.ttf" id="7_kp0g6"]
+[ext_resource type="StyleBox" uid="uid://diuxx4uslrlgp" path="res://Assets/StyleRes/sign_in_hover.tres" id="8_8f62q"]
+[ext_resource type="StyleBox" uid="uid://vickwccqqh5s" path="res://Assets/StyleRes/sign_in.tres" id="8_yreo4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3m8ro"]
+bg_color = Color(0.152941, 0.152941, 0.164706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trybq"]
+content_margin_left = 55.0
+bg_color = Color(0.152941, 0.152941, 0.164706, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="AuthScreen" type="ScreenAuth"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0352941, 0.0352941, 0.0431373, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+custom_minimum_size = Vector2(700, 700)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.317708
+anchor_top = 0.175926
+anchor_right = 0.682292
+anchor_bottom = 0.824074
+offset_left = 330.0
+offset_top = 330.0
+offset_right = -330.0
+offset_bottom = -330.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("1_pl2s0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_3m8ro")
+theme_override_font_sizes/font_size = 41
+text = "Sign in"
+horizontal_alignment = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_trybq")
+theme_override_font_sizes/font_size = 22
+text = "Sign in using your Decentragri admin account
+"
+horizontal_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+alignment = 1
+
+[node name="Panel" type="Panel" parent="ColorRect/VBoxContainer/HBoxContainer4"]
+custom_minimum_size = Vector2(412, 3)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3m8ro")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/VBoxContainer"]
+custom_minimum_size = Vector2(412, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Username" type="LineEdit" parent="ColorRect/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_trybq")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = ExtResource("4_trybq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_trybq")
+placeholder_text = "Username"
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/VBoxContainer/VBoxContainer/Username"]
+modulate = Color(0.544975, 0.570208, 0.620963, 1)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -13.5
+offset_right = 44.0
+offset_bottom = 14.5
+grow_vertical = 2
+texture = ExtResource("5_6xgm7")
+expand_mode = 1
+
+[node name="Password" type="LineEdit" parent="ColorRect/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("3_trybq")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = ExtResource("4_trybq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_trybq")
+placeholder_text = "Password"
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/VBoxContainer/VBoxContainer/Password"]
+modulate = Color(0.544975, 0.570208, 0.620963, 1)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -14.5
+offset_right = 44.0
+offset_bottom = 13.5
+grow_vertical = 2
+texture = ExtResource("6_bkpry")
+expand_mode = 1
+
+[node name="ErrorLabel" type="Label" parent="ColorRect/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.263428, 0.165346, 1)
+theme_override_fonts/font = ExtResource("3_trybq")
+theme_override_font_sizes/font_size = 18
+text = "
+"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SignInButton" type="Button" parent="ColorRect/VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_kp0g6")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = ExtResource("8_8f62q")
+theme_override_styles/hover = ExtResource("8_8f62q")
+theme_override_styles/normal = ExtResource("8_yreo4")
+text = "Sign in"

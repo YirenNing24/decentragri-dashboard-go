@@ -1,0 +1,107 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0h4lffh14jjm"]
+
+[ext_resource type="FontFile" uid="uid://dtg8qxe14m8ef" path="res://Assets/Fonts/argentum-sans.medium.ttf" id="1_g3yxk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oki2w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fjg00"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aojo8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1oe4"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j1oe4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjg00"]
+bg_color = Color(0, 0, 0, 0.462745)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="UserFarmerDashboard" type="DashboardFarmerUser"]
+physics_interpolation_mode = 0
+custom_minimum_size = Vector2(680, 50)
+anchors_preset = -1
+anchor_right = 0.354167
+anchor_bottom = 0.0462963
+offset_right = -680.0
+offset_bottom = -50.0
+mouse_filter = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+anchor_left = 0.025
+anchor_right = 0.976471
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Username" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_g3yxk")
+theme_override_font_sizes/font_size = 16
+text = "Username"
+vertical_alignment = 1
+
+[node name="CreatedAt" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_g3yxk")
+theme_override_font_sizes/font_size = 16
+text = "Created At"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_g3yxk")
+theme_override_font_sizes/font_size = 16
+text = "Location"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RequestCount" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_g3yxk")
+theme_override_font_sizes/font_size = 16
+text = " Requests"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oki2w")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_fjg00")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_aojo8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j1oe4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_j1oe4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fjg00")
