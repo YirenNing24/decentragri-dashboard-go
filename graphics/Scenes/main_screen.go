@@ -115,7 +115,6 @@ func (m *MainScreen) HideModalPanel() {
 }
 
 
-
 func (m *MainScreen) ShowLoadingPanel() {
 	m.LoadingPanel.AsCanvasItem().SetVisible(true)
 	node := m.LoadingPanel.AsNode().GetChild(0)
@@ -130,3 +129,6 @@ func (m *MainScreen) HideLoadingPanel() {
 	AnimatedSprite, _ := classdb.As[AnimatedSprite2D.Instance](node)
 	AnimatedSprite.Stop()
 }
+
+
+

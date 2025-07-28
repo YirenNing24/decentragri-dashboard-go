@@ -26,7 +26,7 @@ corner_radius_bottom_left = 8
 
 [node name="ApprovedFarmPlot" type="FarmPlotApproved"]
 physics_interpolation_mode = 0
-custom_minimum_size = Vector2(823, 50)
+custom_minimum_size = Vector2(1429, 50)
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
@@ -40,8 +40,8 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Username" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 size_flags_vertical = 1
 mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
@@ -51,6 +51,7 @@ text = "nashar4"
 vertical_alignment = 1
 
 [node name="CropType" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -58,7 +59,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_q60k8")
 theme_override_font_sizes/font_size = 16
-text = "Created At"
+text = "Corn"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -86,6 +87,31 @@ theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_q60k8")
 theme_override_font_sizes/font_size = 16
 text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RequestedAt" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_q60k8")
+theme_override_font_sizes/font_size = 16
+text = "No"
+vertical_alignment = 1
+
+[node name="TokenID" type="Label" parent="HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_q60k8")
+theme_override_font_sizes/font_size = 16
+text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 

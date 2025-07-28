@@ -16,15 +16,13 @@ import (
 
 type UserFarmerRequest struct {
 	Control.Extension[UserFarmerRequest] `gd:"FarmerRequestUser"`
-	RequestType                        	 Label.Instance  `gd:"HBoxContainer/RequestType"`
+	RequestType                          Label.Instance  `gd:"HBoxContainer/RequestType"`
 	CreatedAt                            Label.Instance  `gd:"HBoxContainer/CreatedAt"`
 	RequestStatus                        Label.Instance  `gd:"HBoxContainer/RequestStatus"`
 	UpdatedAt                            Label.Instance  `gd:"HBoxContainer/UpdatedAt"`
 	Button                               Button.Instance `gd:"Button"`
-	ID string
+	ID                                   string
 }
-
-
 
 func (u *UserFarmerRequest) SlotData(request http.SellRequest) {
 	u.RequestType.SetText("Sell Request")
@@ -49,7 +47,7 @@ func (u *UserFarmerRequest) OnButtonPressed() {
 		if node.Name() == "ModalPanel" {
 			ModalPanel, _ := classdb.As[Panel.Instance](node)
 			ModalPanel.AsCanvasItem().SetVisible(true)
-			
+
 			Modal := ModalPanel.AsNode().GetChild(0)
 			SellRequestModalSlot, _ := classdb.As[*SellRequestModal](Modal)
 			SellRequestModalSlot.AsCanvasItem().SetVisible(true)
@@ -57,10 +55,4 @@ func (u *UserFarmerRequest) OnButtonPressed() {
 		}
 	}
 
-
-
-
-
-
 }
-

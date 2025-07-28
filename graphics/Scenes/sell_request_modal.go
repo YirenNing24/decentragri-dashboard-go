@@ -12,19 +12,19 @@ import (
 
 type SellRequestModal struct {
 	Control.Extension[SellRequestModal] `gd:"ModalSellRequest"`
-	RequestType                         Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/RequestType"`
-	RequestedAt                         Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/CreatedAt"`
-	Status                              Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/RequestStatus"`
-	UpdatedAt                           Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/UpdatedAt"`
-	Location                            Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/Location"`
-	ApprovedBy                          Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/ApprovedBy"`
-	ApprovedAt                          Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/ApprovedAt"`
-	RequestID                           Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/RequestID"`
-	FarmPlotPrice                       Label.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/Price"`
+	RequestType                         Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/RequestType"`
+	RequestedAt                         Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/CreatedAt"`
+	Status                              Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/RequestStatus"`
+	UpdatedAt                           Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/UpdatedAt"`
+	Location                            Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/Location"`
+	ApprovedBy                          Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/ApprovedBy"`
+	ApprovedAt                          Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/ApprovedAt"`
+	RequestID                           Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/RequestID"`
+	FarmPlotPrice                       Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/Price"`
 
-	Note                                LineEdit.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer3/Note"`
-	SetPrice                            LineEdit.Instance  `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer/Price"`
-	SubmitButton                        Button.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/SubmitButton"`
+	Note         LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer3/Note"`
+	SetPrice     LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer/Price"`
+	SubmitButton Button.Instance   `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/SubmitButton"`
 }
 
 func (s *SellRequestModal) DisplayRequest(id string) {

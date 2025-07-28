@@ -1,6 +1,7 @@
 package scenes
 
 import (
+	"fmt"
 	"time"
 	"unicode"
 )
@@ -37,7 +38,7 @@ func FormatRequestTime(timeData string) string {
 			}
 		}
 	}
-	
+
 	// Format to "January 2, 2006, 3:04 PM" for better readability
 	return parsedTime.Format("January 2, 2006, 3:04 PM")
 }
@@ -51,3 +52,22 @@ func CapitalizeFirst(s string) string {
 	return string(unicode.ToUpper(rune(s[0]))) + s[1:]
 }
 
+
+// Validates the string format and returns parsed time or error
+func validateDateTime(dateStr string) error {
+	_, err := time.Parse("January 2, 2006 - 3:04 PM", dateStr)
+	if err != nil {
+		return fmt.Errorf("invalid date format. Expected 'July 24, 2024 - 8:00 PM': %w", err)
+	}
+	return nil
+}
+
+
+// Parses the string and returns Unix timestamp
+func parseDateTimeToUnix(dateStr string) (int64, error) {
+	t, err := time.Parse("January 2, 2006 - 3:04 PM", dateStr)
+	if err != nil {
+		return 0, fmt.Errorf("unable to parse datetime: %w", err)
+	}
+	return t.Unix(), nil
+}

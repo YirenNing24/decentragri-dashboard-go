@@ -5,4 +5,5 @@ res://Scenes/profile_pic.gdshader
 res://Scenes/farmer_dashboard.tscn
 res://Scenes/sales_dashboard.tscn
 res://Scenes/main_screen.tscn
+res://Scenes/list_farm_plot_modal.tscn
 res://Scenes/approved_farm_plot.tscn

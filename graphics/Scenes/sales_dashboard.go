@@ -2,8 +2,10 @@ package scenes
 
 import (
 	"decentragri-dashboard-go/graphics/http"
+	"strconv"
 
 	"graphics.gd/classdb"
+	"graphics.gd/classdb/Label"
 	"graphics.gd/classdb/PackedScene"
 	"graphics.gd/classdb/Resource"
 	"graphics.gd/classdb/VBoxContainer"
@@ -14,6 +16,7 @@ import (
 type SalesDashboard struct {
 	VBoxContainer.Extension[SalesDashboard] `gd:"DashboardSales"`
 	ApprovedFarmsPlotContainer              VBoxContainer.Instance `gd:"SmoothScrollContainer/VBoxContainer/HBoxContainer4/Panel/HBoxContainer/VBoxContainer/VBoxContainer/SmoothScrollContainer/FarmPlotsContainer"`
+	FarmPlotCount 							Label.Instance `gd:"SmoothScrollContainer/VBoxContainer/HBoxContainer/Panel/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/FarmPlotCount"`
 }
 
 var ApprovedFarmPlotScene PackedScene.Instance = Resource.Load[PackedScene.Instance]("res://Scenes/approved_farm_plot.tscn")
@@ -22,6 +25,7 @@ func (s *SalesDashboard) Ready() {
 	s.ConnectSignals()
 
 }
+
 
 func (s *SalesDashboard) ConnectSignals() {
 	s.AsCanvasItem().OnVisibilityChanged(s.OnVisibilityChanged)
@@ -57,10 +61,12 @@ func (s *SalesDashboard) populateApprovedFarmPlotContainer() {
 	}
 
 	for _, nft := range farmPlotNFTs {
+		
 
 		node := ApprovedFarmPlotScene.Instantiate()
 		approvedFarmPlot, _ := classdb.As[*ApprovedFarmPlot](node)
 		Callable.Defer(Callable.New(func() {
+			s.FarmPlotCount.SetText(strconv.Itoa(len(farmPlotNFTs)))
 			s.ApprovedFarmsPlotContainer.AsBoxContainer().AsNode().AddChild(node)
 			approvedFarmPlot.SlotData(nft)
 		}))

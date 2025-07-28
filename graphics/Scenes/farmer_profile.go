@@ -18,28 +18,24 @@ import (
 
 var UserFarmerRequestScene PackedScene.Instance = Resource.Load[PackedScene.Instance]("res://Scenes/user_farmer_request.tscn")
 
-
 type FarmerProfile struct {
 	Control.Extension[FarmerProfile] `gd:"ProfileFarmer"`
-	Username LineEdit.Instance `gd:"HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Username"`
-	CreatedAt LineEdit.Instance `gd:"HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer4/VBoxContainer/CreatedAt"`
-	WalletAddress LineEdit.Instance `gd:"HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer3/WalletAddress"`
-	RequestCount Label.Instance `gd:"HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/RequestCount"`
-	RequestsContainer VBoxContainer.Instance `gd:"HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/SmoothScrollContainer/RequestsContainer"`
+	Username                         LineEdit.Instance      `gd:"HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Username"`
+	CreatedAt                        LineEdit.Instance      `gd:"HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer4/VBoxContainer/CreatedAt"`
+	WalletAddress                    LineEdit.Instance      `gd:"HBoxContainer/VBoxContainer/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer3/WalletAddress"`
+	RequestCount                     Label.Instance         `gd:"HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/RequestCount"`
+	RequestsContainer                VBoxContainer.Instance `gd:"HBoxContainer/VBoxContainer2/Panel2/HBoxContainer/VBoxContainer/VBoxContainer/SmoothScrollContainer/RequestsContainer"`
 }
-
 
 func (f *FarmerProfile) Ready() {
 	f.AsNode().AddToGroup("OuterWindows")
 }
-	
 
 func (f *FarmerProfile) SetProfileDisplay(farmer_profile http.FarmerProfile) {
 	f.Username.SetText(farmer_profile.Username)
 	f.CreatedAt.SetText(FormatTime(farmer_profile.CreatedAt))
 	f.WalletAddress.SetText(farmer_profile.WalletAddress)
 	f.RequestCount.SetText(strconv.Itoa(farmer_profile.RequestCount))
-
 
 	root := SceneTree.Get(f.AsNode())
 	innerWindows := root.AsSceneTree().GetNodesInGroup("InnerWindowsContainer")
@@ -54,19 +50,17 @@ func (f *FarmerProfile) SetProfileDisplay(farmer_profile http.FarmerProfile) {
 
 	outerWindows := root.AsSceneTree().GetNodesInGroup("OuterWindowsContainer")
 	for _, Container := range outerWindows {
-		if Container.Name() == "OuterWindowsContainer" {	
+		if Container.Name() == "OuterWindowsContainer" {
 			HBoxContainer, _ := classdb.As[HBoxContainer.Instance](Container)
 			HBoxContainer.AsCanvasItem().SetVisible(false)
 
 		}
 
 	}
-	
 
 	f.DisplaySellRequests(farmer_profile.SellRequests)
 	f.AsCanvasItem().SetVisible(true)
 }
-
 
 func (f *FarmerProfile) DisplaySellRequests(requests []http.SellRequest) {
 	for index, request := range requests {

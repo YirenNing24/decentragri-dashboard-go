@@ -29,6 +29,7 @@ func main() {
 	
 	//MODAL
 	classdb.Register[scenes.SellRequestModal]()
+	classdb.Register[scenes.ListFarmPlotModal]()
 
 	
 	startup.Scene()

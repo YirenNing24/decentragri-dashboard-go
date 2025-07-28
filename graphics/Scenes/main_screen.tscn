@@ -1,4 +1,4 @@
-[gd_scene load_steps=77 format=3 uid="uid://crmat8llb8csm"]
+[gd_scene load_steps=78 format=3 uid="uid://crmat8llb8csm"]
 
 [ext_resource type="Texture2D" uid="uid://csiwy1ttdglyp" path="res://Assets/Logo/decentra_logo2.png" id="1_p8vjv"]
 [ext_resource type="Texture2D" uid="uid://cox3yrlaghwgi" path="res://Assets/Icons/community_icon_white.png" id="2_b1vw1"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bs8vgtodmtec7" path="res://Scenes/sales_dashboard.tscn" id="7_8b1if"]
 [ext_resource type="PackedScene" uid="uid://con325a674kqr" path="res://Scenes/sell_request_modal.tscn" id="7_heolw"]
 [ext_resource type="Texture2D" uid="uid://k1ixag2t3jkq" path="res://Assets/Icons/back_icon_white.png" id="8_057lb"]
+[ext_resource type="PackedScene" uid="uid://cdfx6xmgw2ghf" path="res://Scenes/list_farm_plot_modal.tscn" id="10_mubu8"]
 [ext_resource type="Texture2D" uid="uid://dagugtx0mlfwx" path="res://Assets/Loader/1 copy.png" id="11_gejej"]
 [ext_resource type="Texture2D" uid="uid://gt6vdrttwhj3" path="res://Assets/Loader/1.png" id="12_mubu8"]
 [ext_resource type="Texture2D" uid="uid://cmh1bv6goblrd" path="res://Assets/Loader/2 copy.png" id="13_f3rtk"]
@@ -601,6 +602,12 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
+[node name="FarmPlotCount2" type="Label" parent="ColorRect/HBoxContainer/WindowContainer/HBoxContainer/OuterWindowsContainer/SalesDashboard"]
+layout_mode = 2
+
+[node name="FarmPlotCount3" type="Label" parent="ColorRect/HBoxContainer/WindowContainer/HBoxContainer/OuterWindowsContainer/SalesDashboard"]
+layout_mode = 2
+
 [node name="InnerWindowsContainer" type="HBoxContainer" parent="ColorRect/HBoxContainer/WindowContainer/HBoxContainer" groups=["InnerWindowsContainer"]]
 visible = false
 layout_mode = 2
@@ -632,6 +639,11 @@ offset_left = -375.0
 offset_top = -250.0
 offset_right = 375.0
 offset_bottom = 250.0
+
+[node name="ListFarmPlotModal" parent="ModalPanel" instance=ExtResource("10_mubu8")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
 
 [node name="Button" type="TextureButton" parent="ModalPanel"]
 custom_minimum_size = Vector2(50, 50)
