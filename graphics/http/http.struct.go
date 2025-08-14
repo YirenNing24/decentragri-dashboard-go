@@ -113,3 +113,8 @@ type DirectListingResponse struct {
 		ID string `json:"id"`
 	} `json:"result"`
 }
+
+
+type Response struct {
+	Message string `json:"message"`
+}

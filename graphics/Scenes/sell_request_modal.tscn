@@ -500,6 +500,34 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
 
+[node name="VBoxContainer4" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("6_8hnvq")
+theme_override_font_sizes/font_size = 16
+text = "Supply"
+vertical_alignment = 1
+
+[node name="Supply" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("6_8hnvq")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
+
 [node name="VBoxContainer2" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5"]
 visible = false
 layout_mode = 2
@@ -647,6 +675,3 @@ text = "Submit"
 [node name="HBoxContainer2" type="HBoxContainer" parent="Panel/HBoxContainer"]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
-
-[node name="Supply" type="LineEdit" parent="."]
-layout_mode = 0

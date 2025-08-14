@@ -23,13 +23,13 @@ func GetSellRequest(id string) (*SellRequestResponse, error) {
 }
 
 
-func ApproveSellRequest(request SellRequestDetail) (*SellRequestResponse, error) {
+func ApproveSellRequest(request SellRequestDetail) (*Response, error) {
 	_, response, err := SendPostRequest(Host+"/api/approve-sell-request", request, nil)
 	if err != nil {
 		return nil, err
 	}
 
-	var result SellRequestResponse
+	var result Response
 	if err := json.Unmarshal(response, &result); err != nil {
 		return nil, err
 	}
