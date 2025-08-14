@@ -53,21 +53,39 @@ func CapitalizeFirst(s string) string {
 }
 
 
-// Validates the string format and returns parsed time or error
-func validateDateTime(dateStr string) error {
-	_, err := time.Parse("January 2, 2006 - 3:04 PM", dateStr)
+// Validates the date and time strings and returns combined time or error
+func validateDateTime(dateStr, timeStr string) error {
+	// Parse the date (expected format: "01-02-2006" for MM-DD-YYYY)
+	_, err := time.Parse("01-02-2006", dateStr)
 	if err != nil {
-		return fmt.Errorf("invalid date format. Expected 'July 24, 2024 - 8:00 PM': %w", err)
+		return fmt.Errorf("invalid date format. Expected 'MM-DD-YYYY': %w", err)
 	}
+	
+	// Parse the time (expected format: "15:04")
+	_, err = time.Parse("15:04", timeStr)
+	if err != nil {
+		return fmt.Errorf("invalid time format. Expected 'HH:MM': %w", err)
+	}
+	
 	return nil
 }
 
-
-// Parses the string and returns Unix timestamp
-func parseDateTimeToUnix(dateStr string) (int64, error) {
-	t, err := time.Parse("January 2, 2006 - 3:04 PM", dateStr)
+// Combines date and time strings and returns Unix timestamp in milliseconds
+func combineDateTimeToUnix(dateStr, timeStr string) (int64, error) {
+	// Parse the date and time (MM-DD-YYYY HH:MM)
+	t, err := time.Parse("01-02-2006 15:04", fmt.Sprintf("%s %s", dateStr, timeStr))
 	if err != nil {
 		return 0, fmt.Errorf("unable to parse datetime: %w", err)
 	}
-	return t.Unix(), nil
+	// Return Unix timestamp in milliseconds
+	return t.Unix() * 1000, nil
+}
+
+// Formats date and time strings to a human-readable format
+func formatDateTime(dateStr, timeStr string) (string, error) {
+	t, err := time.Parse("01-02-2006 15:04", fmt.Sprintf("%s %s", dateStr, timeStr))
+	if err != nil {
+		return "", fmt.Errorf("unable to format datetime: %w", err)
+	}
+	return t.Format("January 2, 2006, 3:04 PM"), nil
 }

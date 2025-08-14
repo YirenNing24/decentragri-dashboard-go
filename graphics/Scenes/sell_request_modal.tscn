@@ -647,3 +647,6 @@ text = "Submit"
 [node name="HBoxContainer2" type="HBoxContainer" parent="Panel/HBoxContainer"]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
+
+[node name="Supply" type="LineEdit" parent="."]
+layout_mode = 0

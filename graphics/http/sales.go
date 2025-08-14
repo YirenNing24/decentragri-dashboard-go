@@ -24,26 +24,47 @@ func GetFarmPlotNFTs() ([]FarmPlotNFT, error) {
 }
 
 
+func GetFarmPLotSingle(tokenID string) (FarmPlotNFT, error) {
+	response, err := SendGetRequest(Host+"/api/farm-plot/"+tokenID, nil)
+	if err != nil {
+		return FarmPlotNFT{}, err
+	}
+
+	var farmPlot FarmPlotNFT
+	err = json.Unmarshal(response, &farmPlot)
+	if err != nil {
+		return farmPlot, err
+	}
+
+	return farmPlot, nil
+}
+
+
 func CreateDirectListing(request DirectListingRequest) error {
-	_, response, err := SendPostRequest(Host+"/api/create-listing", request, nil)
+	statusCode, response, err := SendPostRequest(Host+"/api/create-listing", request, nil)
 	if err != nil {
 		return fmt.Errorf("failed to send request: %w", err)
 	}
 
+	// Check for HTTP error status codes
+	if statusCode >= 400 {
+		// Try to parse error message from response
+		errResponse := struct {
+			Error string `json:"error"`
+		}{}
+		if jsonErr := json.Unmarshal(response, &errResponse); jsonErr == nil && errResponse.Error != "" {
+			return fmt.Errorf("server error: %s", errResponse.Error)
+		}
+		return fmt.Errorf("server returned status code: %d", statusCode)
+	}
+
 	var result DirectListingResponse
-	err = json.Unmarshal(response, &result)
-	if err != nil {
+	if err := json.Unmarshal(response, &result); err != nil {
 		return fmt.Errorf("failed to parse response: %w", err)
 	}
 
-	// You might want to add additional validation of the result here
 	return nil
 }
-
-
-
-
-
 
 
 // Parses generic attributes into a strongly typed struct
@@ -82,3 +103,5 @@ func MapAttributes(attrs []Attribute) FarmPlotAttributes {
 
 	return fp
 }
+
+

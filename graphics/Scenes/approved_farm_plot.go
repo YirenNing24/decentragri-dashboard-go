@@ -49,10 +49,10 @@ func (a *ApprovedFarmPlot) OnButtonPressed(data http.FarmPlotNFT) {
 		if node.Name() == "ModalPanel" {
 			ModalPanel, _ := classdb.As[Panel.Instance](node)
 			ModalPanel.AsCanvasItem().SetVisible(true)
-			Modal := ModalPanel.AsNode().GetChild(0)
+			Modal := ModalPanel.AsNode().GetChild(1)
 			ListFarmPlotModalSlot, _ := classdb.As[*ListFarmPlotModal](Modal)
 			ListFarmPlotModalSlot.AsCanvasItem().SetVisible(true)
-			ListFarmPlotModalSlot.SetDisplay(data)
+			ListFarmPlotModalSlot.SetDisplay(a.TokenID.Text() )
 		}
 	}
 }

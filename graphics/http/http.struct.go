@@ -45,6 +45,7 @@ type SellRequestDetail struct {
 	ApprovedAt  string `json:"approvedAt"`
 	ApprovedBy  string `json:"approvedBy"`
 	Price       string `json:"price"`
+	Supply 		string `json:"supply"`
 }
 
 // SellRequestResponse represents the complete sell request response from the API
@@ -98,12 +99,12 @@ type FarmPlotAttributes struct {
 
 // DirectListingRequest represents the request body for creating a direct listing
 type DirectListingRequest struct {
-	TokenID             string `json:"tokenId"`
-	PricePerToken       string `json:"pricePerToken"`
-	IsReservedListing   bool   `json:"isReservedListing"`
-	Quantity            string `json:"quantity"`
-	StartTimestamp      int64  `json:"startTimestamp"`
-	EndTimestamp        int64  `json:"endTimestamp"`
+	TokenID             string 		`json:"tokenId"`
+	PricePerToken       string 		`json:"pricePerToken"`
+	IsReservedListing   bool   		`json:"isReservedListing"`
+	Quantity            string 		`json:"quantity"`
+	StartTimestamp      int64  		`json:"startTimestamp"`
+	EndTimestamp        int64  		`json:"endTimestamp"`
 }
 
 // DirectListingResponse represents the response from creating a direct listing

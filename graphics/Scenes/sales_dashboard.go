@@ -16,7 +16,7 @@ import (
 type SalesDashboard struct {
 	VBoxContainer.Extension[SalesDashboard] `gd:"DashboardSales"`
 	ApprovedFarmsPlotContainer              VBoxContainer.Instance `gd:"SmoothScrollContainer/VBoxContainer/HBoxContainer4/Panel/HBoxContainer/VBoxContainer/VBoxContainer/SmoothScrollContainer/FarmPlotsContainer"`
-	FarmPlotCount 							Label.Instance `gd:"SmoothScrollContainer/VBoxContainer/HBoxContainer/Panel/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/FarmPlotCount"`
+	FarmPlotCount                           Label.Instance         `gd:"SmoothScrollContainer/VBoxContainer/HBoxContainer/Panel/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/FarmPlotCount"`
 }
 
 var ApprovedFarmPlotScene PackedScene.Instance = Resource.Load[PackedScene.Instance]("res://Scenes/approved_farm_plot.tscn")
@@ -25,7 +25,6 @@ func (s *SalesDashboard) Ready() {
 	s.ConnectSignals()
 
 }
-
 
 func (s *SalesDashboard) ConnectSignals() {
 	s.AsCanvasItem().OnVisibilityChanged(s.OnVisibilityChanged)
@@ -42,7 +41,6 @@ func (s *SalesDashboard) OnVisibilityChanged() {
 	}
 }
 
-
 func GetFarmPlotNFTs() ([]http.FarmPlotNFT, error) {
 	farmPlotNFTs, err := http.GetFarmPlotNFTs()
 	if err != nil {
@@ -52,7 +50,6 @@ func GetFarmPlotNFTs() ([]http.FarmPlotNFT, error) {
 	return farmPlotNFTs, nil
 }
 
-
 func (s *SalesDashboard) populateApprovedFarmPlotContainer() {
 	farmPlotNFTs, err := GetFarmPlotNFTs()
 	if err != nil {
@@ -61,7 +58,6 @@ func (s *SalesDashboard) populateApprovedFarmPlotContainer() {
 	}
 
 	for _, nft := range farmPlotNFTs {
-		
 
 		node := ApprovedFarmPlotScene.Instantiate()
 		approvedFarmPlot, _ := classdb.As[*ApprovedFarmPlot](node)

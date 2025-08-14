@@ -54,6 +54,7 @@ theme_override_fonts/font = ExtResource("1_g3yxk")
 theme_override_font_sizes/font_size = 16
 text = "Username"
 vertical_alignment = 1
+clip_text = true
 
 [node name="CreatedAt" type="Label" parent="HBoxContainer"]
 layout_mode = 2

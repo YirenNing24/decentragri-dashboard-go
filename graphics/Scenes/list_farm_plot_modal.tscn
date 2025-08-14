@@ -1,11 +1,13 @@
-[gd_scene load_steps=13 format=3 uid="uid://cdfx6xmgw2ghf"]
+[gd_scene load_steps=14 format=3 uid="uid://cdfx6xmgw2ghf"]
 
 [ext_resource type="FontFile" uid="uid://dtg8qxe14m8ef" path="res://Assets/Fonts/argentum-sans.medium.ttf" id="1_t61cb"]
 [ext_resource type="FontFile" uid="uid://d1hefddkwf7sl" path="res://Assets/Fonts/argentum-sans.vf-regular.ttf" id="2_rbdws"]
 [ext_resource type="Shader" uid="uid://cm05kro55v841" path="res://Scenes/profile_pic.gdshader" id="3_v5qgu"]
 [ext_resource type="Texture2D" uid="uid://cox3yrlaghwgi" path="res://Assets/Icons/community_icon_white.png" id="4_akvm3"]
 [ext_resource type="FontFile" uid="uid://b5ofmvuwbvdxo" path="res://Assets/Fonts/argentum-sans.black.ttf" id="5_cgdk4"]
+[ext_resource type="StyleBox" uid="uid://cf2btiqr0loaf" path="res://Assets/StyleRes/list_farm_plot_modal_description.tres" id="5_rbdws"]
 [ext_resource type="StyleBox" uid="uid://diuxx4uslrlgp" path="res://Assets/StyleRes/sign_in_hover.tres" id="6_1fp6q"]
+[ext_resource type="StyleBox" uid="uid://s1qef5y4k7ha" path="res://Assets/StyleRes/list_farm_plot_modal.tres" id="6_v5qgu"]
 [ext_resource type="StyleBox" uid="uid://vickwccqqh5s" path="res://Assets/StyleRes/sign_in.tres" id="7_ngpeg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b1if"]
@@ -34,7 +36,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7dq2"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_akvm3"]
 bg_color = Color(0.658824, 1, 0.0156863, 1)
 draw_center = false
 border_width_left = 1
@@ -51,20 +53,8 @@ corner_detail = 20
 shadow_color = Color(0.658824, 1, 0.0156863, 0.588235)
 shadow_size = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyyru"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.152941, 0.152941, 0.164706, 1)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-shadow_color = Color(0, 0, 0, 0.160784)
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-
 [node name="ListFarmPlotModal" type="ModalListFarmPlot"]
-custom_minimum_size = Vector2(1054, 900)
+custom_minimum_size = Vector2(1054, 1000)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -228,7 +218,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_t61cb")
 theme_override_font_sizes/font_size = 16
-text = "Requested At"
+text = "Created At"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -252,7 +242,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_t61cb")
 theme_override_font_sizes/font_size = 16
-text = "Updated At"
+text = "Farm Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -338,7 +328,7 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/Button2/HBoxContainer"]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(238, 0)
 layout_mode = 2
 size_flags_vertical = 1
 mouse_filter = 1
@@ -349,6 +339,7 @@ text = "Location"
 vertical_alignment = 1
 
 [node name="Label3" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/Button2/HBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -361,6 +352,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/Button2/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -368,7 +360,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_t61cb")
 theme_override_font_sizes/font_size = 16
-text = "Approved By"
+text = "Crop Type"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -392,7 +384,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_t61cb")
 theme_override_font_sizes/font_size = 16
-text = "Request ID"
+text = "Farm ID"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -400,15 +392,15 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
+[node name="HBoxContainer12" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12"]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="Location" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2"]
+[node name="Location" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -416,9 +408,21 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("1_t61cb")
 theme_override_font_sizes/font_size = 16
+text = "Cmarines Sur, Del Norte"
 vertical_alignment = 1
 
-[node name="Price" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2"]
+[node name="CropType" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("1_t61cb")
+theme_override_font_sizes/font_size = 16
+text = "Strawberry"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -429,7 +433,7 @@ theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ApprovedBy" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2"]
+[node name="UpdatedAt" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -439,31 +443,43 @@ theme_override_fonts/font = ExtResource("1_t61cb")
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="ApprovedAt" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
-theme_override_fonts/font = ExtResource("1_t61cb")
-theme_override_font_sizes/font_size = 16
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RequestID" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
-theme_override_fonts/font = ExtResource("1_t61cb")
-theme_override_font_sizes/font_size = 16
-horizontal_alignment = 1
-vertical_alignment = 1
-text_overrun_behavior = 1
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="VBoxContainer7" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/VBoxContainer7"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+text = "Description"
+vertical_alignment = 1
+
+[node name="Description" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/VBoxContainer7"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_akvm3")
+theme_override_styles/read_only = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
+editable = false
+
+[node name="HBoxContainer11" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
@@ -496,8 +512,37 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("2_rbdws")
 theme_override_font_sizes/font_size = 16
-theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
-theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
+theme_override_styles/focus = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+text = "Supply"
+vertical_alignment = 1
+
+[node name="Supply" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer2"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5"]
 custom_minimum_size = Vector2(280, 0)
@@ -506,6 +551,28 @@ size_flags_vertical = 0
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+text = "Start Date"
+vertical_alignment = 1
+
+[node name="StartDate" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
+
+[node name="Label2" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -524,8 +591,8 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("2_rbdws")
 theme_override_font_sizes/font_size = 16
-theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
-theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
+theme_override_styles/focus = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
 
 [node name="VBoxContainer5" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5"]
 custom_minimum_size = Vector2(220, 0)
@@ -534,6 +601,28 @@ size_flags_vertical = 0
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+text = "End Date"
+vertical_alignment = 1
+
+[node name="EndDate" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
+theme_override_fonts/font = ExtResource("2_rbdws")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
+
+[node name="Label2" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -552,8 +641,8 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("2_rbdws")
 theme_override_font_sizes/font_size = 16
-theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
-theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
+theme_override_styles/focus = ExtResource("5_rbdws")
+theme_override_styles/normal = ExtResource("6_v5qgu")
 
 [node name="VBoxContainer5" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
 custom_minimum_size = Vector2(0, 20)
@@ -565,66 +654,8 @@ alignment = 1
 [node name="HBoxContainer10" type="HBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
 layout_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10"]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
-theme_override_fonts/font = ExtResource("2_rbdws")
-theme_override_font_sizes/font_size = 16
-text = "Effective Date"
-vertical_alignment = 1
-
-[node name="Username" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer2"]
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 2
-size_flags_horizontal = 0
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
-theme_override_fonts/font = ExtResource("2_rbdws")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
-theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
-
-[node name="VBoxContainer3" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10"]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer3"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
-theme_override_fonts/font = ExtResource("2_rbdws")
-theme_override_font_sizes/font_size = 16
-text = "Note"
-vertical_alignment = 1
-
-[node name="Note" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer3"]
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
-theme_override_fonts/font = ExtResource("2_rbdws")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/focus = SubResource("StyleBoxFlat_l7dq2")
-theme_override_styles/normal = SubResource("StyleBoxFlat_pyyru")
-
 [node name="VBoxContainer6" type="VBoxContainer" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer"]
-custom_minimum_size = Vector2(0, 65)
+custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0

@@ -22,9 +22,10 @@ type SellRequestModal struct {
 	RequestID                           Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/RequestID"`
 	FarmPlotPrice                       Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer2/Price"`
 
-	Note         LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer3/Note"`
-	SetPrice     LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer/Price"`
-	SubmitButton Button.Instance   `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/SubmitButton"`
+	Note         						LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer10/VBoxContainer3/Note"`
+	SetPrice     						LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer/Price"`
+	SubmitButton 						Button.Instance   `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/SubmitButton"`
+	Supply 		 						LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4/Supply"`
 }
 
 func (s *SellRequestModal) DisplayRequest(id string) {
@@ -66,5 +67,6 @@ func (s *SellRequestModal) SubmitRequest() {
 		ID:    s.RequestID.Text(),
 		Note:  s.Note.Text(),
 		Price: s.SetPrice.Text(),
+		Supply: s.Supply.Text(),
 	})
 }
