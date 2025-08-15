@@ -20,6 +20,7 @@ type ApprovedFarmPlot struct {
 	Price 				Label.Instance 		`gd:"HBoxContainer/Price"`
 	RequestedAt 		Label.Instance 		`gd:"HBoxContainer/RequestedAt"`
 	TokenID 			Label.Instance 		`gd:"HBoxContainer/TokenID"`
+	Supply 				Label.Instance		`gd:"HBoxContainer/Supply"`	
 	ListedStatus 		Label.Instance 		`gd:"HBoxContainer/ListedStatus"`
 	Button 				Button.Instance 	`gd:"Button"`
 }
@@ -31,12 +32,12 @@ func (a *ApprovedFarmPlot) SlotData(data http.FarmPlotNFT) {
 	a.Location.SetText(http.MapAttributes(data.Metadata.Attributes).Location)
 	a.Price.SetText(http.MapAttributes(data.Metadata.Attributes).Price)
 	a.RequestedAt.SetText(http.MapAttributes(data.Metadata.Attributes).CreatedAt)
+	a.Supply.SetText(data.Supply)
 	a.TokenID.SetText(data.Metadata.ID)
 	a.Button.AsBaseButton().OnPressed(func() {
 		a.OnButtonPressed(data)
 	})
 }
-
 
 
 func (a *ApprovedFarmPlot) OnButtonPressed(data http.FarmPlotNFT) {
