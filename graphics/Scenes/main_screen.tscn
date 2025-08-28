@@ -638,6 +638,9 @@ offset_bottom = 250.0
 [node name="Supply" type="LineEdit" parent="ModalPanel/SellRequestModal"]
 layout_mode = 0
 
+[node name="Supply2" type="LineEdit" parent="ModalPanel/SellRequestModal"]
+layout_mode = 0
+
 [node name="ListFarmPlotModal" parent="ModalPanel" instance=ExtResource("10_mubu8")]
 visible = false
 layout_mode = 1
@@ -645,6 +648,9 @@ offset_left = -527.0
 offset_top = -450.0
 offset_right = 527.0
 offset_bottom = 450.0
+
+[node name="Quantity" type="LineEdit" parent="ModalPanel/ListFarmPlotModal"]
+layout_mode = 0
 
 [node name="Button" type="TextureButton" parent="ModalPanel"]
 custom_minimum_size = Vector2(50, 50)

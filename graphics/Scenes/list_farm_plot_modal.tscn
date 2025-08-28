@@ -530,10 +530,10 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("2_rbdws")
 theme_override_font_sizes/font_size = 16
-text = "Supply"
+text = "Quantity"
 vertical_alignment = 1
 
-[node name="Supply" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer2"]
+[node name="Quantity" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer2"]
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -558,7 +558,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("2_rbdws")
 theme_override_font_sizes/font_size = 16
-text = "Start Date"
+text = "Start Date(MM-DD-YYYY)"
 vertical_alignment = 1
 
 [node name="StartDate" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]
@@ -580,7 +580,7 @@ mouse_filter = 1
 theme_override_colors/font_color = Color(0.898039, 0.905882, 0.921569, 1)
 theme_override_fonts/font = ExtResource("2_rbdws")
 theme_override_font_sizes/font_size = 16
-text = "Start Time"
+text = "Start Time(HH:MM - Military time)"
 vertical_alignment = 1
 
 [node name="StartTime" type="LineEdit" parent="Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4"]

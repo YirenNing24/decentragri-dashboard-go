@@ -1,0 +1,39 @@
+# Go build and module files
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Godot specific
+graphics/.import/
+graphics/export_presets.cfg
+graphics/*.godot-*
+graphics/*.gdextension.uid
+graphics/addons/*/*.uid
+
+# Godot binary assets
+*.import
+*.tres
+*.res
+*.import
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# Logs
+*.log
+
+# Misc
+node_modules/

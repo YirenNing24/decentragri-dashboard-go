@@ -4,6 +4,7 @@ import (
 	"decentragri-dashboard-go/graphics/http"
 	"fmt"
 
+
 	"graphics.gd/classdb/Button"
 	"graphics.gd/classdb/Control"
 	"graphics.gd/classdb/Label"
@@ -14,26 +15,40 @@ import (
 type ListFarmPlotModal struct {
 	Control.Extension[ListFarmPlotModal] `gd:"ModalListFarmPlot"`
 
-	SubmitButton Button.Instance   `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/SubmitButton"`
+	SubmitButton Button.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/SubmitButton"`
 
+	TokenID     Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/TokenID"`
+	RequestedAt Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/CreatedAt"`
+	Location    Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12/Location"`
+	CropType    Label.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12/CropType"`
 
-	TokenID      Label.Instance    `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/TokenID"`
-	RequestedAt  Label.Instance    `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer6/CreatedAt"`
-	Location     Label.Instance    `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12/Location"`
-	CropType	 Label.Instance	   `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer12/CropType"`
+	Description LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/VBoxContainer7/Description"`
+	Price       LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer/Price"`
+	Quantity    LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer2/Quantity"`
 
-	Description	 LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/VBoxContainer7/Description"`
-	Price        LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer/Price"`
-	
-	StartDate    LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4/StartDate"`
-	StartTime 	 LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4/StartTime"`
+	StartDate LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4/StartDate"`
+	StartTime LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer4/StartTime"`
 
-	EndDate      LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5/EndDate"`
-	EndTime 	 LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5/EndTime"`
+	EndDate LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5/EndDate"`
+	EndTime LineEdit.Instance `gd:"Panel/HBoxContainer/VBoxContainer/VBoxContainer/UserContainer/HBoxContainer5/VBoxContainer5/EndTime"`
 }
 
 func (l *ListFarmPlotModal) Ready() {
 	l.ConnectSignals()
+}
+
+// validateQuantity checks if the input string is a valid integer number
+
+
+// OnQuantityChanged validates the Quantity field and disables SubmitButton if invalid
+func (l *ListFarmPlotModal) OnQuantityChanged() {
+	if !validateQuantity(l.Quantity.Text()) {
+		println("[ERROR] Quantity must be a number")
+		l.SubmitButton.AsBaseButton().SetDisabled(true)
+		return
+	}
+	// Optionally, re-enable if other validations pass
+	l.OnDateTimeChanged()
 }
 
 func (l *ListFarmPlotModal) SetDisplay(tokenID string) {
@@ -44,12 +59,12 @@ func (l *ListFarmPlotModal) SetDisplay(tokenID string) {
 			return
 		}
 		Callable.Defer(Callable.New(func() {
-		l.TokenID.SetText(farmPlot.Metadata.ID)
-		l.RequestedAt.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).CreatedAt)
-		l.Location.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).Location)
-		l.CropType.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).CropType)
-		l.Description.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).Description)
-		l.Price.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).Price)
+			l.TokenID.SetText(farmPlot.Metadata.ID)
+			l.RequestedAt.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).CreatedAt)
+			l.Location.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).Location)
+			l.CropType.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).CropType)
+			l.Description.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).Description)
+			l.Price.SetText(http.MapAttributes(farmPlot.Metadata.Attributes).Price)
 		}))
 	}()
 }
@@ -62,6 +77,9 @@ func (l *ListFarmPlotModal) ConnectSignals() {
 	l.StartTime.OnTextChanged(handleDateTimeChange)
 	l.EndDate.OnTextChanged(handleDateTimeChange)
 	l.EndTime.OnTextChanged(handleDateTimeChange)
+
+	// Connect Quantity field to validation
+	l.Quantity.OnTextChanged(func(_ string) { l.OnQuantityChanged() })
 }
 
 func (l *ListFarmPlotModal) OnButtonPressed() {
@@ -105,12 +123,12 @@ func (l *ListFarmPlotModal) OnButtonPressed() {
 
 	// Create the listing request
 	listing := http.DirectListingRequest{
-		TokenID:          l.TokenID.Text(),
-		PricePerToken:    l.Price.Text(),
+		TokenID:           l.TokenID.Text(),
+		PricePerToken:     l.Price.Text(),
 		IsReservedListing: false,
-		Quantity:         "1",
-		StartTimestamp:   startUnix,
-		EndTimestamp:     endUnix,
+		Quantity:          l.Quantity.Text(),
+		StartTimestamp:    startUnix,
+		EndTimestamp:      endUnix,
 	}
 
 	// Log the details for debugging
@@ -118,6 +136,7 @@ func (l *ListFarmPlotModal) OnButtonPressed() {
 	println("Token ID:", listing.TokenID)
 	println("Price:", listing.PricePerToken)
 	println("Start Time:", displayStart, "(", startUnix, ")")
+	println("Quantity:", listing.Quantity)
 	println("End Time:", displayEnd, "(", endUnix, ")")
 
 	err = http.CreateDirectListing(listing)

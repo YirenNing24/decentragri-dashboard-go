@@ -44,7 +44,6 @@ func (a *ApprovedFarmPlot) OnButtonPressed(data http.FarmPlotNFT) {
 
 	root := SceneTree.Get(a.AsNode())
 
-	// Get the node by path
 	ModalPanel := root.AsSceneTree().GetNodesInGroup("ModalPanel")
 	for _, node := range ModalPanel {
 		if node.Name() == "ModalPanel" {

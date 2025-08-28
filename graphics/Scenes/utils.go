@@ -2,6 +2,7 @@ package scenes
 
 import (
 	"fmt"
+	"strconv"
 	"time"
 	"unicode"
 )
@@ -88,4 +89,13 @@ func formatDateTime(dateStr, timeStr string) (string, error) {
 		return "", fmt.Errorf("unable to format datetime: %w", err)
 	}
 	return t.Format("January 2, 2006, 3:04 PM"), nil
+}
+
+
+func validateQuantity(q string) bool {
+	if q == "" {
+		return false
+	}
+	_, err := strconv.ParseUint(q, 10, 64)
+	return err == nil
 }
